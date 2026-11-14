@@ -51,22 +51,15 @@ public class meet0OP extends NextOpMode {
         driver.a().onTrue(robot.getShooter().shoot(5000));
         driver.b().onTrue(robot.getShooter().stop());
 
-        driver.dpadRight().onTrue(robot.getShooter().deltaUp());
-        driver.dpadLeft().onTrue(robot.getShooter().deltaDown());
-
         driver.rightBumper().whileTrue(robot.getIntake().intake());
-        driver.rightTrigger().isBetween(0.5,1).onTrue(robot.getTransfer().spinTransferForward()).onFalse(robot.getTransfer().setTransferZeroPower());
-
         driver.leftBumper().whileTrue(robot.getIntake().outtake());
 
-        driver.leftTrigger().isBetween(0.5,1).onTrue(robot.getTransfer().spinTransferBackward()).onFalse(robot.getTransfer().setTransferZeroPower());
 
-        driver.dpadUp().onTrue(robot.getStorage().spinStorageForward());
+        driver.rightTrigger().isBetween(0.5,1).toggleOnTrue(robot.getTransfer().spinTransferForward());
+        driver.leftTrigger().isBetween(0.5,1).toggleOnTrue(robot.getTransfer().spinTransferBackward());
 
-        driver.dpadDown().onTrue(robot.getStorage().spinStorageBackward());
-
-        driver.y().onTrue(robot.getStorage().stop());
-
+        driver.dpadUp().toggleOnTrue(robot.getStorage().spinStorageForward().with(robot.getIntake().intake()));
+        driver.dpadDown().toggleOnTrue(robot.getStorage().spinStorageBackward().with(robot.getIntake().outtake()));
 
     }
 

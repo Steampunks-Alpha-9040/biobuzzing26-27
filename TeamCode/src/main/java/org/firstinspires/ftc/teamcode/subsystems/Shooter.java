@@ -31,7 +31,7 @@ public class Shooter implements Mechanism {
     private double targetVelocity = 0.0;
 
     public Shooter(){
-        master.getVelocityConstants().setKP(0.005);
+        master.getVelocityConstants().setKP(0.05);
         master.getVelocityConstants().setKS(0.037);
     }
 
