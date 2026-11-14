@@ -48,7 +48,7 @@ public class meet0OP extends NextOpMode {
     public void start(){
         CommandGamepad driver = new CommandGamepad(gamepad1);
         robot.startDrive(gamepad1).schedule();
-        driver.a().onTrue(robot.getShooter().shoot());
+        driver.a().onTrue(robot.getShooter().shoot(5000));
         driver.b().onTrue(robot.getShooter().stop());
 
         driver.dpadRight().onTrue(robot.getShooter().deltaUp());

@@ -10,16 +10,16 @@ import dev.nextftc.robot.drive.DriveCommands;
 
 public class Drivebase implements Mechanism {
         public Drivebase(){}
-        public final NextMotor frontLeft = new NextMotor(RobotController.expansionHub(), 0);
-        public final NextMotor frontRight = new NextMotor(RobotController.controlHub(), 0);
-        public final NextMotor backLeft = new NextMotor(RobotController.expansionHub(), 1);
-        public final NextMotor backRight =  new NextMotor(RobotController.controlHub(), 1);
+        public final NextMotor frontLeft = new NextMotor(RobotController.expansionHub(), 1);
+        public final NextMotor frontRight = new NextMotor(RobotController.controlHub(), 1);
+        public final NextMotor backLeft = new NextMotor(RobotController.expansionHub(), 0);
+        public final NextMotor backRight =  new NextMotor(RobotController.controlHub(), 0);
 
         public void init(){
                 frontLeft.setDirection(NextMotor.Direction.REVERSE);
                 frontRight.setDirection(NextMotor.Direction.FORWARD);
-                backLeft.setDirection(NextMotor.Direction.REVERSE);
-                backRight.setDirection(NextMotor.Direction.FORWARD);
+                backLeft.setDirection(NextMotor.Direction.FORWARD);
+                backRight.setDirection(NextMotor.Direction.REVERSE);
                 frontLeft.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
                 frontRight.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
                 backLeft.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
