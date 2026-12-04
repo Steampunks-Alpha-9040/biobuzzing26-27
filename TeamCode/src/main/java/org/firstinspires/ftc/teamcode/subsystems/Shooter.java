@@ -21,8 +21,6 @@ public class Shooter implements Mechanism {
     // velocities are in NextMotor's units (default anglePerCount = 1 rad), same as Hazmat's
     private final double TOLERANCE = 25;
     private final double DELTA = 50.0;
-    private final double POINT1 = 8000;
-
     public double kV = 0.0000571;
     public double kS = 0.16;
 
@@ -65,8 +63,8 @@ public class Shooter implements Mechanism {
         return Math.abs(getCurrentVelocity() - targetVelocity) <= TOLERANCE;
     }
 
-    public Command shoot(){
-        return instant(() -> setTargetVelocity(POINT1));
+    public Command shoot(double rpm){
+        return instant(() -> setTargetVelocity(rpm));
     }
 
     public Command stop(){

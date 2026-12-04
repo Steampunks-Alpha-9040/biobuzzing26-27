@@ -8,6 +8,10 @@ import dev.nextftc.hardware.RobotController;
 import dev.nextftc.hardware.actuators.NextCRServo;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
+import com.pedropathing.ivy.Command;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.*;
+
 
 public class Transfer implements Mechanism {
     public Transfer(){}
@@ -26,32 +30,21 @@ public class Transfer implements Mechanism {
         });
     }
 
-    public Command spinTransferRollerForward(){
-        return Command.build().requiring(this).setStart(() -> {
-           transferRoller.setThrottle(1);
-        });
+    public Command spinTransferForward() {
+        return sequential(
+                Command.build()
+                        .requiring(this)
+                        .setStart(() -> transferPusher.setPower(1)),
+                waitMs(500),
+                Command.build()
+                        .requiring(this)
+                        .setStart(() -> transferRoller.setThrottle(1))
+        );
     }
 
-    public Command spinTransferRollerBackward(){
+    public Command spinTransferBackward(){
         return Command.build().requiring(this).setStart(() -> {
             transferRoller.setThrottle(-1);
-        });
-    }
-
-    public Command setTransferRollerZeroPower(){
-        return Command.build().requiring(this).setStart(() ->{
-            transferRoller.setThrottle(0);
-        });
-    }
-
-    public Command spinTransferPusherForward(){
-        return Command.build().requiring(this).setStart(() -> {
-            transferPusher.setPower(1);
-        });
-    }
-
-    public Command spinTurretPusherBackward(){
-        return Command.build().requiring(this).setStart(() -> {
             transferPusher.setPower(-1);
         });
     }
