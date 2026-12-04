@@ -55,11 +55,11 @@ public class meet0OP extends NextOpMode {
         driver.dpadLeft().onTrue(robot.getShooter().deltaDown());
 
         driver.rightBumper().whileTrue(robot.getIntake().intake());
-        driver.rightTrigger().isBetween(0.5,1).onTrue(robot.getTransfer().spinTransferForward()).onFalse(robot.getTransfer().setTransferZeroPower());
+//        driver.rightTrigger().isBetween(0.5,1).onTrue(robot.getTransfer().spinTransferForward()).onFalse(robot.getTransfer().setTransferZeroPower());
 
         driver.leftBumper().whileTrue(robot.getIntake().outtake());
 
-        driver.leftTrigger().isBetween(0.5,1).onTrue(robot.getTransfer().spinTransferBackward()).onFalse(robot.getTransfer().setTransferZeroPower());
+//        driver.leftTrigger().isBetween(0.5,1).onTrue(robot.getTransfer().spinTransferBackward()).onFalse(robot.getTransfer().setTransferZeroPower());
 
         driver.dpadUp().onTrue(robot.getStorage().spinStorageForward());
 
@@ -78,6 +78,6 @@ public class meet0OP extends NextOpMode {
         Telemetry.log("Shooter velocity", robot.getShooter().getCurrentVelocity());
         Telemetry.log("Shooter at speed", robot.getShooter().isAtVelocity());
         Telemetry.log("Shooter master A", robot.getShooter().master.getCurrent().getMagnitude());
-        Telemetry.log("Shooter slave A", robot.getShooter().slave.getCurrent().getMagnitude());
+//        Telemetry.log("Shooter slave A", robot.getShooter().slave.getCurrent().getMagnitude());
     }
 }

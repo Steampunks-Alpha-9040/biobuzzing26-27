@@ -11,6 +11,7 @@ import dev.nextftc.robot.Mechanism;
 
 public class Transfer implements Mechanism {
     public Transfer(){}
+    public final NextCRServo transferPusher = new NextCRServo(RobotController.controlHub(), 3);
     public final NextMotor transferRoller = new NextMotor(RobotController.controlHub(), 2);
 
     public void init(){
@@ -25,21 +26,33 @@ public class Transfer implements Mechanism {
         });
     }
 
-    public Command spinTransferForward(){
+    public Command spinTransferRollerForward(){
         return Command.build().requiring(this).setStart(() -> {
            transferRoller.setThrottle(1);
         });
     }
 
-    public Command spinTransferBackward(){
+    public Command spinTransferRollerBackward(){
         return Command.build().requiring(this).setStart(() -> {
             transferRoller.setThrottle(-1);
         });
     }
 
-    public Command setTransferZeroPower(){
+    public Command setTransferRollerZeroPower(){
         return Command.build().requiring(this).setStart(() ->{
             transferRoller.setThrottle(0);
+        });
+    }
+
+    public Command spinTransferPusherForward(){
+        return Command.build().requiring(this).setStart(() -> {
+            transferPusher.setPower(1);
+        });
+    }
+
+    public Command spinTurretPusherBackward(){
+        return Command.build().requiring(this).setStart(() -> {
+            transferPusher.setPower(-1);
         });
     }
 }

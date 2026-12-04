@@ -15,8 +15,8 @@ import dev.nextftc.robot.Mechanism;
 // (kS + kV feedforward), which NextMotor updates every loop on its own.
 public class Shooter implements Mechanism {
     public final NextMotor master = new NextMotor(RobotController.expansionHub(), 2);
-    public final NextMotor slave = new NextMotor(RobotController.expansionHub(), 3);
-    public final NextCRServo hood = new NextCRServo(RobotController.controlHub(), 4);
+//    public final NextMotor slave = new NextMotor(RobotController.expansionHub(), 3);
+//    public final NextCRServo hood = new NextCRServo(RobotController.controlHub(), 4);
 
     // velocities are in NextMotor's units (default anglePerCount = 1 rad), same as Hazmat's
     private final double TOLERANCE = 25;
@@ -35,12 +35,12 @@ public class Shooter implements Mechanism {
 
     public void init(){
         master.setDirection(NextMotor.Direction.FORWARD);
-        slave.setDirection(NextMotor.Direction.FORWARD);
+//        slave.setDirection(NextMotor.Direction.FORWARD);
         master.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
-        slave.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
+//        slave.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
         // both motors turn the flywheel the same way, so slave copies master's power
-        slave.follow(master);
-        hood.enable();
+//        slave.follow(master);
+//        hood.enable();
     }
 
     @NonNull
@@ -81,15 +81,15 @@ public class Shooter implements Mechanism {
         return instant(() -> setTargetVelocity(targetVelocity - DELTA));
     }
 
-   public Command moveHoodForward(){
-        return Command.build().requiring(this).setStart(() -> {
-            hood.setPower(1);
-        });
-    }
-
-    public Command moveHoodBackward(){
-        return Command.build().requiring(this).setStart(() -> {
-            hood.setPower(-1);
-        });
-    }
+//   public Command moveHoodForward(){
+//        return Command.build().requiring(this).setStart(() -> {
+//            hood.setPower(1);
+//        });
+//    }
+//
+//    public Command moveHoodBackward(){
+//        return Command.build().requiring(this).setStart(() -> {
+//            hood.setPower(-1);
+//        });
+//    }
 }
