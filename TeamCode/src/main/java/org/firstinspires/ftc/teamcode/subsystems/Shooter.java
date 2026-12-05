@@ -14,7 +14,7 @@ import dev.nextftc.robot.Mechanism;
 // Ported from 13201 Hazmat's Launcher: uses NextMotor's built-in velocity control
 // (kS + kV feedforward), which NextMotor updates every loop on its own.
 public class Shooter implements Mechanism {
-    public final NextMotor master = new NextMotor(RobotController.expansionHub(), 2);
+    public final NextMotor master = new NextMotor(RobotController.controlHub(), 3);
 //    public final NextMotor slave = new NextMotor(RobotController.expansionHub(), 3);
 //    public final NextCRServo hood = new NextCRServo(RobotController.controlHub(), 4);
 
@@ -64,7 +64,11 @@ public class Shooter implements Mechanism {
     }
 
     public Command shoot(double rpm){
-        return instant(() -> setTargetVelocity(rpm));
+        return instant(() -> setTargetVelocity(rpm)).setEnd(
+                endCondition -> {
+                    setTargetVelocity(0);
+                }
+        );
     }
 
     public Command stop(){

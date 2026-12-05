@@ -15,7 +15,7 @@ public class Storage implements Mechanism {
     public final NextMotor storageRoller = new NextMotor(RobotController.controlHub(), 2);
 
     public void init(){
-        storageRoller.setDirection(NextMotor.Direction.FORWARD);
+        storageRoller.setDirection(NextMotor.Direction.REVERSE);
         storageRoller.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
     }
     @NonNull
@@ -28,13 +28,21 @@ public class Storage implements Mechanism {
     public Command spinStorageForward(){
         return Command.build().requiring(this).setStart(() -> {
             storageRoller.setThrottle(1);
-        });
+        }).setEnd(
+                endCondition -> {
+                    storageRoller.setThrottle(0);
+                }
+        );
     }
 
     public Command spinStorageBackward(){
         return Command.build().requiring(this).setStart(() -> {
             storageRoller.setThrottle(-1);
-        });
+        }).setEnd(
+                endCondition -> {
+                    storageRoller.setThrottle(0);
+                }
+        );
     }
 
     public Command stop(){

@@ -37,8 +37,8 @@ public class meet2OP extends NextOpMode {
     public void init(){
         Scheduler.reset();
 
-        follower = Constants.create(hardwareMap);
-        follower.setPose(startPose);
+//        follower = Constants.create(hardwareMap);
+//        follower.setPose(startPose);
     }
     public meet2OP(PipeBomb robot) {
         super(robot);
@@ -49,18 +49,26 @@ public class meet2OP extends NextOpMode {
     public void start(){
         CommandGamepad driver = new CommandGamepad(gamepad1);
         robot.startDrive(gamepad1).schedule();
-        driver.a().onTrue(robot.getShooter().shoot(5000));
-        driver.b().onTrue(robot.getShooter().stop());
 
         driver.rightBumper().whileTrue(robot.getIntake().intake());
         driver.leftBumper().whileTrue(robot.getIntake().outtake());
 
 
-        driver.rightTrigger().isBetween(0.5,1).toggleOnTrue(robot.getTransfer().spinTransferForward());
-        driver.leftTrigger().isBetween(0.5,1).toggleOnTrue(robot.getTransfer().spinTransferBackward());
+        driver.b()
+                .toggleOnTrue(robot.getStorage().spinStorageForward());
+        driver.b()
+                .toggleOnTrue((robot.getIntake().intake()));
 
-        driver.dpadUp().toggleOnTrue(robot.getStorage().spinStorageForward().with(robot.getIntake().intake()));
-        driver.dpadDown().toggleOnTrue(robot.getStorage().spinStorageBackward().with(robot.getIntake().outtake()));
+        driver.a().toggleOnTrue(
+                sequential(
+                        parallel(
+                            robot.getShooter().shoot(5000),
+                            robot.getTransfer().spinRollersForward())
+                        ),
+
+
+        );
+
 
     }
 
