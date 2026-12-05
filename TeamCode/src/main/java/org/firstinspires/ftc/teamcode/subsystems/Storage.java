@@ -27,7 +27,7 @@ public class Storage implements Mechanism {
 
     public Command spinStorageForward(){
         return Command.build().requiring(this).setStart(() -> {
-            storageRoller.setThrottle(1);
+            storageRoller.setThrottle(0.5);
         }).setEnd(
                 endCondition -> {
                     storageRoller.setThrottle(0);

@@ -64,11 +64,7 @@ public class Shooter implements Mechanism {
     }
 
     public Command shoot(double rpm){
-        return instant(() -> setTargetVelocity(rpm)).setEnd(
-                endCondition -> {
-                    setTargetVelocity(0);
-                }
-        );
+        return instant(() -> setTargetVelocity(rpm));
     }
 
     public Command stop(){

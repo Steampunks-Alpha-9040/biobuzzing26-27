@@ -9,6 +9,8 @@ import dev.nextftc.hardware.actuators.NextCRServo;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
 import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.commands.Commands;
+
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 
@@ -33,10 +35,15 @@ public class Transfer implements Mechanism {
     }
 
     public Command spinRollersForward(){
-        return Command.build()
-                .requiring(this)
-                .setStart(() -> transferRoller.setThrottle(1))
-                .setEnd(endCondition -> {transferRoller.setThrottle(0);});
+        return instant(() -> transferRoller.setThrottle(1));
+    }
+
+    public void stopRollers(){
+        transferRoller.setThrottle(0);
+    }
+
+    public Command waitSpinup(){
+        return waitMs(500);
     }
 
     public Command spinTransferBackward(){
