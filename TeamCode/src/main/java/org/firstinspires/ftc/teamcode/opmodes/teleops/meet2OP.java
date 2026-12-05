@@ -59,19 +59,7 @@ public class meet2OP extends NextOpMode {
         driver.b()
                 .toggleOnTrue((robot.getIntake().intake()));
 
-        driver.a().toggleOnTrue(
-                sequential(
-                        parallel(
-                            robot.getShooter().shoot(5000),
-                            robot.getTransfer().spinRollersForward()
-                        ),
-                        robot.getTransfer().waitSpinup(),
-                        robot.getTransfer().spinPusherForward()
-                ).setEnd(endCondition -> {
-                            robot.getShooter().shoot(0);
-                            robot.getTransfer().stopRollers();
-                })
-        );
+        driver.a().toggleOnTrue();
 
 
     }

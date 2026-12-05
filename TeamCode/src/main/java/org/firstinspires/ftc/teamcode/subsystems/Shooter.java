@@ -1,10 +1,13 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static dev.nextftc.units.Units.Rotations;
 import static dev.nextftc.units.Units.RotationsPerMinute;
 
 import androidx.annotation.NonNull;
 
 import com.pedropathing.ivy.Command;
+
+import org.firstinspires.ftc.teamcode.util.Util;
 
 import dev.nextftc.hardware.RobotController;
 import dev.nextftc.hardware.actuators.NextCRServo;
@@ -19,26 +22,21 @@ public class Shooter implements Mechanism {
 //    public final NextCRServo hood = new NextCRServo(RobotController.controlHub(), 4);
 
     // velocities are in NextMotor's units (default anglePerCount = 1 rad), same as Hazmat's
-    private final double TOLERANCE = 25;
-    private final double DELTA = 50.0;
-    public double kV = 0.0000571;
-    public double kS = 0.16;
 
+    private final int TOLERANCE = 25;
     private double targetVelocity = 0.0;
 
     public Shooter(){
-        master.getVelocityConstants().setKV(kV);
-        master.getVelocityConstants().setKS(kS);
+        master.getVelocityConstants().setKP(0.05);
+        master.getVelocityConstants().setKS(0.037);
     }
 
     public void init(){
         master.setDirection(NextMotor.Direction.FORWARD);
-//        slave.setDirection(NextMotor.Direction.FORWARD);
         master.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
-//        slave.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
+
+        master.setAnglePerCount(Rotations.of(1.0/ Util.GoBILDA.BARE.getCPR()));
         // both motors turn the flywheel the same way, so slave copies master's power
-//        slave.follow(master);
-//        hood.enable();
     }
 
     @NonNull
@@ -68,26 +66,10 @@ public class Shooter implements Mechanism {
     }
 
     public Command stop(){
-        return instant(() -> setTargetVelocity(0));
+        return instant(() -> {
+            master.setThrottle(0);
+        });
     }
 
-    public Command deltaUp(){
-        return instant(() -> setTargetVelocity(targetVelocity + DELTA));
-    }
 
-    public Command deltaDown(){
-        return instant(() -> setTargetVelocity(targetVelocity - DELTA));
-    }
-
-//   public Command moveHoodForward(){
-//        return Command.build().requiring(this).setStart(() -> {
-//            hood.setPower(1);
-//        });
-//    }
-//
-//    public Command moveHoodBackward(){
-//        return Command.build().requiring(this).setStart(() -> {
-//            hood.setPower(-1);
-//        });
-//    }
 }
