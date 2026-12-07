@@ -50,8 +50,8 @@ public class meet2OP extends NextOpMode {
         CommandGamepad driver = new CommandGamepad(gamepad1);
         robot.startDrive(gamepad1).schedule();
 
-        driver.rightBumper().whileTrue(robot.getIntake().intake());
-        driver.leftBumper().whileTrue(robot.getIntake().outtake());
+//        driver.rightBumper().whileTrue(robot.getIntake().intake());
+//        driver.leftBumper().whileTrue(robot.getIntake().outtake());
 
 
         driver.b()
@@ -59,7 +59,21 @@ public class meet2OP extends NextOpMode {
         driver.b()
                 .toggleOnTrue((robot.getIntake().intake()));
 
-        driver.a().toggleOnTrue();
+        driver.a().toggleOnTrue(
+                robot.getShooter().shoot(2700)
+        );
+        driver.a().toggleOnTrue(
+                robot.getTransfer().spinRollersForward()
+        );
+        driver.x().whileTrue(
+                robot.getTransfer().spinPusherForward()
+        );
+        driver.x().whileTrue(
+                robot.getStorage().spinStorageForward()
+        );
+
+//        driver.dpadDown().onTrue(robot.getShooter().reduceRPM());
+//        driver.dpadUp().onTrue(robot.getShooter().increaseRPM());
 
 
     }

@@ -32,7 +32,7 @@ public class Shooter implements Mechanism {
     }
 
     public void init(){
-        master.setDirection(NextMotor.Direction.FORWARD);
+        master.setDirection(NextMotor.Direction.REVERSE);
         master.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
 
         master.setAnglePerCount(Rotations.of(1.0/ Util.GoBILDA.BARE.getCPR()));
@@ -62,7 +62,12 @@ public class Shooter implements Mechanism {
     }
 
     public Command shoot(double rpm){
-        return instant(() -> setTargetVelocity(rpm));
+        return Command.build().requiring(this).setStart(() -> {
+            setTargetVelocity(rpm);
+        }).setEnd(
+                endCondition -> {
+                    master.setThrottle(0);
+                });
     }
 
     public Command stop(){

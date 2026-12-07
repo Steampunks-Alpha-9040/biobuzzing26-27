@@ -21,7 +21,7 @@ public class Transfer implements Mechanism {
     public final NextMotor transferRoller = new NextMotor(RobotController.expansionHub(), 2);
 
     public void init(){
-        transferRoller.setDirection(NextMotor.Direction.FORWARD);
+        transferRoller.setDirection(NextMotor.Direction.REVERSE);
         transferRoller.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.FLOAT);
         transferPusher.setDirection(NextMotor.Direction.REVERSE);
         transferPusher.enable();
